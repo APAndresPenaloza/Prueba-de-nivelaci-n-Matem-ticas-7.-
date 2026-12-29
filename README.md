@@ -25,4 +25,16 @@ Abre `index.html` en cualquier navegador (no requiere internet) o, con GitHub Pa
 
 ## Configuración
 
-Al inicio del código JavaScript de `index.html` está el objeto `CONFIG`, donde se puede cambiar el nombre de la institución, el tiempo, la nota de aprobación y si se barajan las opciones o las preguntas.
+Al inicio del código JavaScript de `index.html` está el objeto `CONFIG`, donde se puede cambiar el nombre de la institución, el tiempo, la nota de aprobación y si se barajan las opciones o las preguntas. Las instrucciones que lee el estudiante cambian solas.
+
+## Cómo se desarrolla
+
+Con [Spec Kit](https://github.com/github/spec-kit): primero se escribe qué debe hacer, después cómo, y solo entonces se cambia el código.
+
+| Dónde | Qué hay |
+|---|---|
+| [`.specify/memory/constitution.md`](.specify/memory/constitution.md) | Las reglas que todo cambio respeta |
+| [`specs/001-prueba-nivelacion/`](specs/001-prueba-nivelacion/spec.md) | Qué hace la prueba (`spec.md`), cómo está hecha (`plan.md`) y qué se comprobó (`tasks.md`) |
+| `pruebas/` | Al menos una prueba por cada requisito `FR-xxx` |
+
+`npm test` corre todas las pruebas. Deben pasar antes de subir un cambio a `main`.

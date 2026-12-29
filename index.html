@@ -103,12 +103,12 @@
     </div>
     <h3>Instrucciones</h3>
     <ul class="instr">
-      <li>La prueba tiene <b>20 preguntas</b> de selección múltiple con <b>única respuesta</b>.</li>
+      <li>La prueba tiene <b id="insTotal">20 preguntas</b> de selección múltiple con <b>única respuesta</b>.</li>
       <li>Temas: operaciones con fracciones, propiedades de la potencia en fracciones, teorema de Pitágoras, ecuaciones con fracciones y regla de tres simple y compuesta.</li>
-      <li>Tienes <b>2 horas</b>. Cuando se acabe el tiempo, la prueba se entrega sola.</li>
+      <li>Tienes <b id="insTiempo">2 horas</b>. Cuando se acabe el tiempo, la prueba se entrega sola.</li>
       <li>Puedes moverte entre preguntas y cambiar tus respuestas antes de entregar.</li>
       <li>No se permite calculadora. Ten a mano lápiz y hoja para tus procedimientos.</li>
-      <li>Para aprobar la nivelación necesitas una nota de <b>3.0</b> o más (escala 1.0 a 5.0).</li>
+      <li>Para aprobar la nivelación necesitas una nota de <b id="insNota">3.0</b> o más (escala 1.0 a 5.0).</li>
     </ul>
     <p id="errInicio" class="fail hidden">Escribe tu nombre y tu curso para comenzar.</p>
     <div class="actions"><span></span><button id="btnComenzar">Comenzar prueba</button></div>
@@ -307,6 +307,11 @@ function barajar(n){
 
 /* =================== flujo =================== */
 $("instName").textContent = CONFIG.institucion;
+// Las instrucciones salen de CONFIG, para que digan lo mismo que hace la prueba.
+const duracion = m => { const h=Math.floor(m/60), r=m%60; return [h && `${h} ${h===1?"hora":"horas"}`, r && `${r} ${r===1?"minuto":"minutos"}`].filter(Boolean).join(" y "); };
+$("insTotal").textContent = `${PREGUNTAS.length} preguntas`;
+$("insTiempo").textContent = duracion(CONFIG.minutos);
+$("insNota").textContent = CONFIG.notaAprobacion.toFixed(1);
 
 $("btnComenzar").onclick = () => {
   const nombre=$("nombre").value.trim(), curso=$("curso").value.trim();

@@ -1,0 +1,9 @@
+{
+  "name": "prueba-nivelacion-matematicas-7",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prueba interactiva de nivelación de matemáticas de séptimo. Se abre con index.html, sin instalar nada.",
+  "scripts": {
+    "test": "node --test \"pruebas/*.test.js\""
+  }
+}
